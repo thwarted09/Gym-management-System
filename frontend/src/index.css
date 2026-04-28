@@ -1,0 +1,178 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+@import "tailwindcss";
+
+:root {
+  --lime:     #c8f000;
+  --bg:       #0d0d0d;
+  --bg-800:   #1a1a1a;
+  --bg-700:   #242424;
+  --bg-600:   #2e2e2e;
+  --steel:    #3a3a3a;
+  --text:     #f0f0f0;
+  --muted:    #888;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.03em;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-800); }
+::-webkit-scrollbar-thumb { background: var(--steel); border-radius: 3px; }
+
+/* Skeleton shimmer */
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #1a1a1a 25%, #2a2a2a 50%, #1a1a1a 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 6px;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  animation: slideUp 0.3s ease;
+}
+.toast.success { background: #1a3a00; border: 1px solid var(--lime); color: var(--lime); }
+.toast.error   { background: #3a0000; border: 1px solid #ff4444;     color: #ff4444; }
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+/* Card */
+.card {
+  background: var(--bg-800);
+  border: 1px solid var(--steel);
+  border-radius: 12px;
+  padding: 20px;
+  transition: border-color 0.2s;
+}
+.card:hover { border-color: #555; }
+
+/* Lime button */
+.btn-lime {
+  background: var(--lime);
+  color: #000;
+  font-weight: 700;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.05em;
+  padding: 8px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+}
+.btn-lime:hover  { opacity: 0.88; }
+.btn-lime:active { transform: scale(0.97); }
+
+/* Ghost button */
+.btn-ghost {
+  background: transparent;
+  color: var(--lime);
+  border: 1px solid var(--lime);
+  font-weight: 600;
+  padding: 7px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-ghost:hover { background: rgba(200,240,0,0.1); }
+
+/* Table */
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table th {
+  text-align: left;
+  padding: 10px 14px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  border-bottom: 1px solid var(--steel);
+  text-transform: uppercase;
+}
+.data-table td {
+  padding: 12px 14px;
+  font-size: 14px;
+  border-bottom: 1px solid #1e1e1e;
+  vertical-align: middle;
+}
+.data-table tr:hover td { background: #161616; }
+
+/* Badge */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.badge-green  { background: #0f2e00; color: #6ddd00; border: 1px solid #2a5a00; }
+.badge-blue   { background: #001833; color: #4db8ff; border: 1px solid #003366; }
+.badge-red    { background: #2e0000; color: #ff6666; border: 1px solid #5a0000; }
+.badge-yellow { background: #2e2000; color: #ffd966; border: 1px solid #5a3d00; }
+.badge-lime   { background: #1a2600; color: var(--lime); border: 1px solid #3a5000; }
+
+/* Input */
+.input-field {
+  background: var(--bg-700);
+  border: 1px solid var(--steel);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-size: 14px;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.input-field:focus { border-color: var(--lime); }
+.input-field::placeholder { color: var(--muted); }
+
+/* Sidebar */
+.sidebar {
+  width: 220px;
+  min-height: 100vh;
+  background: var(--bg-800);
+  border-right: 1px solid var(--steel);
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+}
+
+/* Main content area */
+.main-content {
+  margin-left: 220px;
+  min-height: 100vh;
+  background: var(--bg);
+}
